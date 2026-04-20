@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NEX LOGO</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+<body>
+
+<!-- LOGO -->
+
+<div class="logo-container">
+    <img src="logo1.png" id="logo1" class="logo active">
+    <img src="logo2.png" id="logo2" class="logo">
+</div>
+
+<!-- MENU -->
+
+<div id="menu" class="menu">
+    <div class="menu-box">
+        <h2>NEX LOGO</h2>
+
+
+    <!-- VISUAL -->
+    <div class="category open">
+        <h3 onclick="toggleCategory(this)">
+            <i class="fa-solid fa-palette"></i> Visual
+        </h3>
+
+        <div class="category-content">
+            <div class="option">
+                <span>Mode</span>
+                <button onclick="setMode(1)">Single</button>
+                <button onclick="setMode(2)">Dual</button>
+            </div>
+
+            <div class="option">
+                <span>Size</span>
+                <input type="range" min="60" max="200" value="120" oninput="updateSize(this.value)">
+            </div>
+
+            <div class="option">
+                <span>Speed</span>
+                <input type="range" min="1000" max="8000" step="500" oninput="setSpeed(this.value)">
+            </div>
+
+            <div class="option">
+                <span>Glow</span>
+                <input type="color" onchange="setGlow(this.value)">
+            </div>
+        </div>
+    </div>
+
+    <!-- POSITION -->
+    <div class="category">
+        <h3 onclick="toggleCategory(this)">
+            <i class="fa-solid fa-arrows-up-down-left-right"></i> Position
+        </h3>
+
+        <div class="category-content">
+            <div class="option">
+                <span>Side</span>
+                <button onclick="setPosition('left')">Left</button>
+                <button onclick="setPosition('right')">Right</button>
+            </div>
+
+            <div class="option">
+                <span>Drag</span>
+                <button id="dragToggle" onclick="toggleDragUI()">ON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO -->
+    <div class="category">
+        <h3 onclick="toggleCategory(this)">
+            <i class="fa-solid fa-volume-high"></i> Audio
+        </h3>
+
+        <div class="category-content">
+            <div class="option">
+                <span>Sound</span>
+                <button id="soundToggle" onclick="toggleSoundUI()">ON</button>
+            </div>
+
+            <div class="option">
+                <span>Volume</span>
+                <input type="range" min="0" max="1" step="0.1" oninput="setVolume(this.value)">
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <button class="close" onclick="resetSettings()">RESET</button>
+    <button class="close" onclick="closeMenu()">CLOSE</button>
+</div>
+
+
+</div>
+
+<audio id="openSound" src="open.mp3"></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

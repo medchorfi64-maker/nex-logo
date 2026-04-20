@@ -1,0 +1,158 @@
+/* GLOBAL */
+html, body {
+    margin: 0;
+    padding: 0;
+    background: none !important;
+}
+
+/* LOGO */
+.logo-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 120px;
+    height: 120px;
+    cursor: grab;
+    z-index: 9999;
+}
+
+.logo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: all 1s ease;
+    filter: blur(3px);
+}
+
+.logo.active {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px var(--glow-color, #00aaff));
+}
+
+/* MENU BACKGROUND (FIX FiveM) */
+.menu {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    
+    background-color: rgba(0,0,0,0.02);
+
+    backdrop-filter: blur(3px);
+
+    z-index: 999;
+}
+
+/* MENU BOX */
+.menu-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: rgba(20, 20, 30, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+
+    border: 1px solid rgba(0,170,255,0.3);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+}
+
+/* TITLE */
+.menu-box h2 {
+    color: #00aaff;
+}
+
+/* CATEGORY */
+.category {
+    margin-bottom: 12px;
+}
+
+.category h3 {
+    cursor: pointer;
+    color: #00aaff;
+}
+
+/* ICON */
+.category h3 i {
+    margin-right: 6px;
+    color: #00aaff;
+}
+
+/* COLLAPSIBLE */
+.category-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.category.open .category-content {
+    max-height: 500px;
+}
+
+/* OPTION */
+.option {
+    margin: 10px 0;
+}
+
+.option span {
+    display: block;
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+/* SLIDER */
+input[type="range"] {
+    width: 100%;
+    height: 4px;
+    background: #00aaff;
+    border-radius: 5px;
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255,255,255,0.05);
+    color: #00aaff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #00aaff;
+    color: rgb(0, 0, 0);
+}
+
+/* DRAG ON/OFF */
+.drag-on {
+    background: #28a745 !important;
+    color: white;
+}
+
+.drag-off {
+    background: #dc3545 !important;
+    color: white;
+}
+
+/* CLOSE BUTTON */
+.close {
+    width: 100%;
+    margin-top: 10px;
+    background: #ff0033;
+    color: white;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    z-index: -1;
+}
